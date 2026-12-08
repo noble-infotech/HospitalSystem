@@ -1,0 +1,29 @@
+# Demo deployment only: Render has no India region, so no real patient data.
+services:
+  - type: web
+    name: raja-dental-care
+    runtime: node
+    region: singapore
+    plan: free
+    branch: nextjs
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_SSL
+        value: "true"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

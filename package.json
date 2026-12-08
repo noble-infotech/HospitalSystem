@@ -1,0 +1,21 @@
+{
+  "name": "dental-clinic",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:setup": "node --env-file=.env scripts/setup-db.mjs",
+    "test": "node --test --test-concurrency=1 tests/stage1.test.mjs tests/clinic.test.mjs",
+    "test:parity": "node --env-file=.env --test tests/parity.test.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "mysql2": "^3.26.1"
+  }
+}
